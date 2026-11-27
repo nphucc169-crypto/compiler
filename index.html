@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>C++ Online + AI</title>
+<script type="application/json" id="claude-artifacts-manifest">{"permissions":["full-access"]}</script>
+<script src="https://cdn.jsdelivr.net/npm/JSCPP@2.0.9/dist/JSCPP.es5.min.js"></script>
+<style>
+:root{--ed:#fff;--top:#f4f4f6;--bd:#e3e4e8;--tx:#24262b;--mut:#6b707c;--ln:#9aa0ad;--sel:#cfe3ff;--ac:#5b6cff;--err:#d32f2f;--ts:none;--ov:35%;
+--c-cm:#008000;--c-str:#a31515;--c-kw:#0000ff;--c-ct:#af00db;--c-num:#098658;--c-ty:#267f99;--c-fn:#795e26;--c-pp:#af00db;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ed:#0b0b0e;--top:#000;--bd:#1f2026;--tx:#e5e7eb;--mut:#8b8f9a;--ln:#6b707c;--sel:#26364f;--err:#ff8a80;--ts:0 1px 3px #000c;
+--c-cm:#6a9955;--c-str:#ce9178;--c-kw:#569cd6;--c-ct:#c586c0;--c-num:#b5cea8;--c-ty:#4ec9b0;--c-fn:#dcdcaa;--c-pp:#c586c0}}
+:root[data-theme="dark"]{--ed:#0b0b0e;--top:#000;--bd:#1f2026;--tx:#e5e7eb;--mut:#8b8f9a;--ln:#6b707c;--sel:#26364f;--err:#ff8a80;--ts:0 1px 3px #000c;
+--c-cm:#6a9955;--c-str:#ce9178;--c-kw:#569cd6;--c-ct:#c586c0;--c-num:#b5cea8;--c-ty:#4ec9b0;--c-fn:#dcdcaa;--c-pp:#c586c0}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;height:100%;overflow:hidden;background:var(--ed) center/cover fixed no-repeat;color:var(--tx);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-shadow:var(--ts)}
+.surf{background:var(--s)}
+.hasbg .surf{background:color-mix(in srgb,var(--s) var(--ov),transparent);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#app{height:100%;display:flex;flex-direction:column}
+#top{--s:var(--top);height:54px;flex:none;display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid var(--bd)}
+#top .logo{font-size:20px;font-weight:600;margin-right:auto}
+.btn{border:0;border-radius:9px;padding:9px 14px;color:#fff;font:600 14px system-ui,sans-serif;cursor:pointer;text-shadow:none}
+.g{background:#10b981}.b{background:#5b6cff;cursor:default}.r{background:#f43f6e}.y{background:transparent;color:var(--tx);border:1px solid var(--bd)}
+.btn:disabled{opacity:.55}
+#body{flex:1;display:flex;min-height:0;position:relative}
+#rail{--s:var(--ed);width:48px;flex:none;border-right:1px solid var(--bd);display:flex;flex-direction:column;align-items:center;padding-top:8px;gap:4px}
+#rail button{width:40px;height:40px;background:none;border:0;border-radius:8px;font-size:19px;cursor:pointer;color:var(--tx)}
+#rail button:hover,#rail button.on{background:var(--sel)}
+#pop{position:absolute;left:54px;top:8px;z-index:10;width:250px;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--ed);box-shadow:0 8px 24px #0006;display:none;text-shadow:none}
+#pop.on{display:block}
+#pop h4{margin:0 0 8px;font-size:12px;color:var(--mut);letter-spacing:.05em}
+.sw{width:28px;height:28px;border-radius:6px;border:1px solid var(--bd);padding:0;cursor:pointer;margin:0 4px 4px 0}
+#pop input[type=range]{width:100%}
+#work{flex:1;display:flex;min-width:0}
+#left,#right{flex:1;min-width:0;display:flex;flex-direction:column}
+#right{border-left:1px solid var(--bd)}
+.tabs{--s:var(--ed);height:42px;flex:none;display:flex;border-bottom:1px solid var(--bd);overflow-x:auto}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--mut);padding:0 16px;font:14px system-ui,sans-serif;cursor:pointer;white-space:nowrap;text-shadow:inherit}
+.tabs button.on{color:var(--tx);border-bottom-color:var(--ac)}
+.tabs .fn{color:var(--tx);border-bottom:2px solid var(--ac);padding:0 16px;display:flex;align-items:center;gap:8px}
+#editor{--s:var(--ed);flex:1;display:flex;min-height:0}
+#gut{width:50px;flex:none;overflow:hidden;text-align:right;padding:10px 10px 10px 0;color:var(--ln);user-select:none;white-space:pre}
+#cw{flex:1;position:relative;min-width:0}
+#hl,#code{position:absolute;inset:0;margin:0;padding:10px 12px;border:0;white-space:pre;tab-size:4}
+#hl,#code,#gut{font:15px/22px ui-monospace,Menlo,Consolas,"Courier New",monospace}
+#hl{overflow:hidden;pointer-events:none;color:var(--tx)}
+#code{background:transparent;color:transparent;caret-color:var(--tx);resize:none;outline:none;overflow:auto;text-shadow:none}
+#code::selection{background:var(--sel)}
+.pv{--s:var(--ed);flex:1;min-height:0;overflow:auto;padding:12px 16px;display:none;white-space:pre-wrap;word-break:break-word;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.pv.on{display:block}
+#aiv.on{display:flex;flex-direction:column;padding:0}
+#err{color:var(--err)}#note{color:var(--mut);font:12px system-ui,sans-serif}
+#empty{margin-top:18vh;text-align:center;color:var(--mut);font-family:system-ui,sans-serif}
+#stdin{width:100%;height:100%;background:transparent;color:var(--tx);border:0;outline:0;resize:none;font:inherit;text-shadow:inherit}
+#ai{padding:12px 16px;max-height:48%;overflow:auto;border-bottom:1px solid var(--bd);font:14px/1.5 system-ui,sans-serif}
+#chat{flex:1;overflow:auto;padding:10px 16px;font:14px/1.5 system-ui,sans-serif}
+.m{margin-bottom:8px;white-space:pre-wrap}.m b{color:var(--ac)}
+#qrow{display:flex;border-top:1px solid var(--bd)}
+#q{flex:1;background:transparent;border:0;outline:0;color:var(--tx);padding:11px 16px;font:14px system-ui,sans-serif;text-shadow:inherit}
+#send{background:none;border:0;color:var(--ac);cursor:pointer;padding:0 16px;font-size:17px}
+#status{--s:var(--top);height:26px;flex:none;border-top:1px solid var(--bd);display:flex;align-items:center;gap:16px;padding:0 12px;font-size:12px;color:var(--mut)}
+#status .sp{flex:1}#status .ok{color:#10b981}
+.k{color:var(--c-cm)}.s{color:var(--c-str)}.w{color:var(--c-kw)}.c{color:var(--c-ct)}.n{color:var(--c-num)}.t{color:var(--c-ty)}.f{color:var(--c-fn)}.p{color:var(--c-pp)}
+@media(max-width:800px){#work{flex-direction:column}#right{border-left:0;border-top:1px solid var(--bd)}#left{flex:1.1}.btn{padding:8px 10px}#top .logo{font-size:16px}}
+</style>
+</head>
+<body>
+<div id="app">
+ <div id="top" class="surf">
+  <span class="logo">⚡ C++ Online</span>
+  <button class="btn g" id="bAna">✨ AI</button>
+  <span class="btn b">C++</span>
+  <button class="btn r" id="bRun">Run ▶</button>
+  <button class="btn y" id="bSim" title="AI giả lập kết quả khi trình chạy không hỗ trợ">Run bằng AI</button>
+  <button class="btn y" id="bInst" style="display:none">⬇ Cài thành app</button>
+ </div>
+ <div id="body">
+  <div id="rail" class="surf"><button id="bSet" title="Nền &amp; giao diện">🎨</button><button id="bAgent" title="AI Agent">💬</button></div>
+  <div id="pop">
+   <h4>NỀN (BACKGROUND)</h4>
+   <div>
+    <button class="sw" data-bg="" style="background:#0b0b0e" title="Mặc định"></button>
+    <button class="sw" data-bg="linear-gradient(135deg,#667eea,#764ba2)" style="background:linear-gradient(135deg,#667eea,#764ba2)"></button>
+    <button class="sw" data-bg="linear-gradient(135deg,#0f2027,#2c5364)" style="background:linear-gradient(135deg,#0f2027,#2c5364)"></button>
+    <button class="sw" data-bg="linear-gradient(135deg,#11998e,#38ef7d)" style="background:linear-gradient(135deg,#11998e,#38ef7d)"></button>
+    <button class="sw" data-bg="linear-gradient(135deg,#fc4a1a,#f7b733)" style="background:linear-gradient(135deg,#fc4a1a,#f7b733)"></button>
+    <input type="color" id="pick" title="Chọn màu" style="width:32px;height:28px;border:0;background:none;padding:0">
+   </div>
+   <button class="btn y" id="upl" style="width:100%;margin:6px 0 10px">Chọn ảnh nền…</button>
+   <input type="file" id="file" accept="image/*" hidden>
+   <h4>ĐỘ PHỦ KHUNG (thấp = nền rõ hơn)</h4>
+   <input type="range" id="ov" min="0" max="90" value="35">
+  </div>
+  <div id="work">
+   <div id="left">
+    <div class="tabs surf"><div class="fn">C++ Main.cpp</div></div>
+    <div id="editor" class="surf"><div id="gut"></div><div id="cw"><pre id="hl"></pre><textarea id="code" spellcheck="false" wrap="off" autocapitalize="off" autocomplete="off"></textarea></div></div>
+   </div>
+   <div id="right">
+    <div class="tabs surf" id="rt"><button data-p="conv" class="on">Console</button><button data-p="inv">I/O</button><button data-p="aiv" id="tAI">AI Agent</button></div>
+    <div class="pv surf on" id="conv"><div id="empty">Live Console<br><small>Bấm Run để bắt đầu</small></div><div id="note"></div><span id="out"></span><span id="err"></span></div>
+    <div class="pv surf" id="inv"><textarea id="stdin" spellcheck="false" placeholder="Nhập input (stdin) ở đây">10</textarea></div>
+    <div class="pv surf" id="aiv"><div id="ai">Khi chương trình lỗi, AI tự giải thích nguyên nhân và cách sửa. Bạn cũng có thể bấm ✨ AI bất kỳ lúc nào.</div><div id="chat"></div><div id="qrow"><input id="q" placeholder="Hỏi về C++ hoặc code của bạn…"><button id="send">➤</button></div></div>
+   </div>
+  </div>
+ </div>
+ <div id="status" class="surf"><span class="ok">✓ <span id="st">Ready</span></span><span id="pos">Ln 1, Col 1</span><span class="sp"></span><span id="mode">JSCPP</span></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const code=$("code"),hl=$("hl"),gut=$("gut");
+code.value=`#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    int sum = 0;
+    for (int i = 1; i <= n; i++) sum += i;
+    cout << "Tong 1.." << n << " = " << sum << endl;
+    return 0;
+}
+`;
+/* ---- Tô màu cú pháp ---- */
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const RE=/(\/\/.*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(^[ \t]*#.*$)|\b(\d+\.?\d*)\b|\b(if|else|for|while|do|return|break|continue|switch|case|default|using|namespace|class|struct|new|delete|const|static|public|private|template|typename)\b|\b(int|long|short|double|float|char|bool|void|auto|string|vector|unsigned|size_t|cout|cin|cerr|endl|true|false)\b|\b([A-Za-z_]\w*)(?=\()/gm;
+const CL=[null,"k","s","p","n","c","t","f"];
+function render(){
+  const v=code.value;let o="",i=0,m;RE.lastIndex=0;
+  while((m=RE.exec(v))){
+    if(m.index>i)o+=esc(v.slice(i,m.index));
+    let g=1;while(!m[g])g++;
+    o+=`<span class="${CL[g]}">${esc(m[0])}</span>`;i=m.index+m[0].length;
+    if(m[0].length===0)RE.lastIndex++;
+  }
+  o+=esc(v.slice(i));hl.innerHTML=o+"\n ";
+  const n=v.split("\n").length;let l="";for(let k=1;k<=n;k++)l+=k+"\n";gut.textContent=l;
+  sync();pos();
+}
+function sync(){hl.scrollTop=code.scrollTop;hl.scrollLeft=code.scrollLeft;gut.scrollTop=code.scrollTop}
+function pos(){const b=code.value.slice(0,code.selectionStart).split("\n");$("pos").textContent=`Ln ${b.length}, Col ${b[b.length-1].length+1}`}
+code.addEventListener("input",render);code.addEventListener("scroll",sync);
+["keyup","click"].forEach(e=>code.addEventListener(e,pos));
+code.addEventListener("keydown",e=>{
+  if(e.key==="Tab"){e.preventDefault();code.setRangeText("    ",code.selectionStart,code.selectionEnd,"end");render()}
+  else if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();runCode()}
+});
+render();
+/* ---- Nền ---- */
+function setBg(v,img){
+  if(!v){document.body.style.background="";document.documentElement.classList.remove("hasbg");store.set("bg","");return}
+  document.body.style.background=img?`url(${v}) center/cover fixed no-repeat`:`${v} center/cover fixed no-repeat`;
+  document.documentElement.classList.add("hasbg");if(!img)store.set("bg",v);
+}
+function setOv(v){document.documentElement.style.setProperty("--ov",v+"%");store.set("ov",v)}
+document.querySelectorAll(".sw").forEach(b=>b.onclick=()=>setBg(b.dataset.bg));
+$("pick").oninput=e=>setBg(e.target.value);
+$("ov").oninput=e=>setOv(e.target.value);
+$("upl").onclick=()=>$("file").click();
+$("file").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>setBg(r.result,true);r.readAsDataURL(f)};
+const sb=store.get("bg");if(sb)setBg(sb);
+const so=store.get("ov");if(so!==null){$("ov").value=so;setOv(so)}
+$("bSet").onclick=()=>{const o=$("pop").classList.toggle("on");$("bSet").classList.toggle("on",o)};
+/* ---- Tab ---- */
+function showP(id){document.querySelectorAll(".pv").forEach(e=>e.classList.toggle("on",e.id===id));document.querySelectorAll("#rt button").forEach(b=>b.classList.toggle("on",b.dataset.p===id))}
+document.querySelectorAll("#rt button").forEach(b=>b.onclick=()=>showP(b.dataset.p));
+$("bAgent").onclick=()=>{showP("aiv");$("q").focus()};
+/* ---- Chạy ---- */
+let lastOut="",lastErr="",ai=null;
+async function getAI(){if(ai!==null)return ai;try{ai=await claude.use("sample")}catch(e){ai=null}if(!ai)ai=false;return ai}
+function reset(){$("empty").style.display="none";$("out").textContent="";$("err").textContent="";$("note").textContent="";lastOut="";lastErr="";$("tAI").textContent="AI Agent";showP("conv")}
+function prep(s){
+  return s.replace(/#include\s*<bits\/stdc\+\+\.h>/g,"#include <iostream>")
+    .replace(/(std::)?ios(_base)?::sync_with_stdio\([^)]*\);?/g,"")
+    .replace(/(std::)?c(in|out)\.tie\([^)]*\);?/g,"");
+}
+async function runCode(){
+  reset();
+  if(await nativeRun())return;
+  if(typeof JSCPP==="undefined"){$("note").textContent="Không tải được trình chạy JSCPP, chuyển sang giả lập bằng AI.\n";simulate(true);return}
+  const t0=performance.now();$("st").textContent="Running…";
+  try{
+    const ex=JSCPP.run(prep(code.value),$("stdin").value,{stdio:{write:s=>{lastOut+=s;$("out").textContent=lastOut}},maxTimeout:5000});
+    $("st").textContent=`Done • exit ${ex} • ${Math.round(performance.now()-t0)} ms`;
+  }catch(e){
+    lastErr=(e&&e.message)?e.message:String(e);
+    $("err").textContent="\n"+lastErr;$("st").textContent="Error";
+    $("note").textContent="Có thể do code sai hoặc trình chạy JSCPP chưa hỗ trợ tính năng này. Bấm ✨ AI để phân tích, hoặc Run bằng AI để giả lập.\n";
+    $("tAI").textContent="AI Agent •";analyze(true);
+  }
+}
+/* ---- Chế độ app: biên dịch g++ thật trên máy ---- */
+let DK=null,hasGpp=null,tmp="",isWin=false;
+function drawIcon(d){
+  const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d");
+  const g=x.createLinearGradient(0,0,256,256);g.addColorStop(0,"#5b6cff");g.addColorStop(1,"#f43f6e");
+  x.fillStyle=g;x.beginPath();x.roundRect(8,8,240,240,52);x.fill();
+  x.fillStyle="#fff";x.font="bold 112px system-ui,sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText("C++",128,138);
+  return d.app.dock.setIcon(c.toDataURL("image/png"));
+}
+async function initDesktop(){
+  try{
+    const d=await claude.use("desktop");if(!d)return;
+    try{if(d.install&&await d.install.state()==="available"){$("bInst").style.display="";$("bInst").onclick=()=>d.install.request().catch(()=>{})}}catch(e){}
+    if(!d.fs||!d.childProcess)return;
+    DK=d;drawIcon(d).catch(()=>{});$("mode").textContent="App • g++";
+  }catch(e){}
+}
+async function nativeRun(){
+  if(!DK||hasGpp===false)return false;
+  try{
+    const sep=()=>isWin?"\\":"/";
+    if(hasGpp===null){
+      isWin=(await DK.os.platform())==="win32";
+      tmp=(await DK.os.tmpdir())+sep()+"cpp-online";
+      await DK.fs.mkdir(tmp,{recursive:true});
+      const v=await DK.childProcess.exec("g++ --version",{timeout:8000});
+      hasGpp=v.code===0;
+      if(!hasGpp){$("note").textContent="Chưa tìm thấy g++ trên máy (cài MinGW-w64/MSYS2 trên Windows, hoặc Xcode Command Line Tools trên Mac). Đang dùng JSCPP.\n";$("mode").textContent="JSCPP";return false}
+      $("mode").textContent="g++ thật";
+    }
+    const exeName=isWin?"main.exe":"main";
+    await DK.fs.writeFile(tmp+sep()+"main.cpp",code.value,"utf8");
+    $("st").textContent="Compiling…";const t0=performance.now();
+    const c=await DK.childProcess.exec(`g++ -std=c++17 -O2 main.cpp -o ${exeName}`,{cwd:tmp,timeout:60000});
+    if(c.code!==0){lastErr=c.stderr||c.stdout||"Lỗi biên dịch";$("err").textContent=lastErr;$("st").textContent="Compile error";$("tAI").textContent="AI Agent •";analyze(true);return true}
+    const r=await DK.childProcess.exec(isWin?exeName:"./"+exeName,{cwd:tmp,timeout:10000,input:$("stdin").value});
+    lastOut=r.stdout;$("out").textContent=r.stdout;
+    if(r.stderr){lastErr=r.stderr;$("err").textContent="\n"+r.stderr}
+    $("st").textContent=(r.signal?"Stopped ("+r.signal+")":"Done • exit "+r.code)+" • "+Math.round(performance.now()-t0)+" ms";
+    return true;
+  }catch(e){
+    hasGpp=false;$("mode").textContent="JSCPP";
+    $("note").textContent="Không chạy được g++ ("+((e&&e.message)||e)+"). Đang dùng JSCPP.\n";
+    return false;
+  }
+}
+initDesktop();
+$("bRun").onclick=runCode;
+/* ---- AI ---- */
+async function analyze(quiet){
+  const box=$("ai"),s=await getAI();
+  if(!quiet)showP("aiv");
+  if(!s){box.textContent="AI chưa khả dụng trong phiên xem này.";return}
+  box.textContent="Đang phân tích…";
+  const prompt=`Bạn là trợ lý dạy C++ cho người mới. Trả lời bằng tiếng Việt, ngắn gọn.\nMã nguồn:\n${code.value}\n\nInput:\n${$("stdin").value}\n\nOutput hiện tại:\n${lastOut||"(trống)"}\n\nThông báo lỗi của trình chạy:\n${lastErr||"(không có lỗi, hãy kiểm tra logic/lỗi tiềm ẩn)"}\n\nHãy: 1) giải thích lỗi dễ hiểu, chỉ rõ dòng nghi ngờ; 2) đưa đoạn code đã sửa; 3) nếu lỗi do trình chạy JSCPP không hỗ trợ tính năng thì nói rõ đó không phải lỗi code.`;
+  try{await s(prompt,{cache:false,onText:({text})=>{box.textContent=text}})}
+  catch(e){box.textContent=e&&e.code==="rate_limited"?"Quá nhiều yêu cầu, thử lại sau.":"Không gọi được AI: "+((e&&e.message)||"lỗi")}
+}
+$("bAna").onclick=()=>analyze(false);
+async function simulate(auto){
+  if(!auto)reset();
+  const s=await getAI();
+  if(!s){$("err").textContent="AI chưa khả dụng.";return}
+  $("note").textContent=($("note").textContent||"")+"⚠ Kết quả do AI giả lập, không phải biên dịch thật, có thể sai.\n\n";
+  $("st").textContent="AI simulating…";$("bSim").disabled=true;
+  const p=`Hãy đóng vai g++ và trình chạy chương trình. Nếu code có lỗi biên dịch, in đúng kiểu thông báo lỗi của g++ (kèm số dòng). Nếu không, in CHÍNH XÁC những gì chương trình xuất ra stdout với input cho trước. Chỉ in kết quả thô, không giải thích, không dùng markdown.\n\nCode:\n${code.value}\n\nInput:\n${$("stdin").value}`;
+  try{const r=await s(p,{cache:false,onText:({text})=>{$("out").textContent=text}});lastOut=r.text;$("st").textContent="Done (AI)"}
+  catch(e){$("err").textContent="Không gọi được AI: "+((e&&e.message)||"lỗi");$("st").textContent="Error"}
+  $("bSim").disabled=false;
+}
+$("bSim").onclick=()=>simulate(false);
+/* ---- Hỏi đáp ---- */
+const hist=[];
+function addMsg(who,t){const d=document.createElement("div");d.className="m";const b=document.createElement("b");b.textContent=who+": ";d.appendChild(b);const sp=document.createElement("span");sp.textContent=t;d.appendChild(sp);$("chat").appendChild(d);$("chat").scrollTop=1e9;return sp}
+async function ask(){
+  const q=$("q").value.trim();if(!q)return;const s=await getAI();
+  if(!s){addMsg("AI","Chưa khả dụng.");return}
+  $("q").value="";addMsg("Bạn",q);hist.push({role:"user",content:q});
+  const d=addMsg("AI","…");
+  const sys=`Bạn là gia sư C++ trả lời bằng tiếng Việt, ngắn gọn, có ví dụ code khi cần. Code hiện tại của người dùng:\n${code.value}\n\nLỗi gần nhất: ${lastErr||"không có"}`;
+  const msgs=[{role:"user",content:sys+"\n\n(Bắt đầu hội thoại)"},{role:"assistant",content:"Đã hiểu, bạn cứ hỏi."},...hist.slice(-10)];
+  try{const r=await s(msgs,{cache:false,onText:({text})=>{d.textContent=text;$("chat").scrollTop=1e9}});hist.push({role:"assistant",content:r.text})}
+  catch(e){d.textContent="Không gọi được AI: "+((e&&e.message)||"lỗi");hist.pop()}
+}
+$("send").onclick=ask;$("q").onkeydown=e=>{if(e.key==="Enter")ask()};
+</script>
+</body>
+</html>
